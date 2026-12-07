@@ -2,29 +2,29 @@
 SELECT c.csv_rows, c.external_rows,
        (SELECT count(*) FROM team15.team15_taxi) AS internal_rows,
        (SELECT sum(trips) FROM team15.team15_daily) AS daily_trips
-FROM hw6_counts AS c;
+FROM team15_counts AS c;
 
-CREATE TEMP TABLE hw6_segments ON COMMIT DROP AS
+CREATE TEMP TABLE team15_segments ON COMMIT DROP AS
 SELECT gp_segment_id AS segment, count(*) AS trips
 FROM team15.team15_taxi
 GROUP BY gp_segment_id
 DISTRIBUTED RANDOMLY;
 
-SELECT segment, trips FROM hw6_segments ORDER BY segment;
+SELECT segment, trips FROM team15_segments ORDER BY segment;
 
 DO $$
 DECLARE
     expected bigint;
     external_count bigint;
 BEGIN
-    SELECT csv_rows, external_rows INTO expected, external_count FROM hw6_counts;
+    SELECT csv_rows, external_rows INTO expected, external_count FROM team15_counts;
     IF expected = 0 OR expected <> external_count
        OR expected <> (SELECT count(*) FROM team15.team15_taxi)
        OR expected IS DISTINCT FROM (SELECT sum(trips) FROM team15.team15_daily) THEN
         RAISE EXCEPTION 'Число поездок в CSV, внешней таблице, внутренней таблице и витрине должно совпадать';
     END IF;
     IF NOT (SELECT count(*) = 2 AND min(segment) = 0 AND max(segment) = 1
-                   AND max(trips) <= 2 * min(trips) FROM hw6_segments) THEN
+                   AND max(trips) <= 2 * min(trips) FROM team15_segments) THEN
         RAISE EXCEPTION 'Ожидались сегменты 0 и 1 с перекосом не больше 2';
     END IF;
 END $$;

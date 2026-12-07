@@ -16,7 +16,7 @@ CREATE EXTERNAL TABLE team15.team15_ext (
     dropoff_at       timestamp
 ) LOCATION (:'source_url') FORMAT 'CSV' (HEADER);
 
-CREATE TEMP TABLE hw6_counts ON COMMIT DROP AS
+CREATE TEMP TABLE team15_counts ON COMMIT DROP AS
 SELECT :csv_rows::bigint AS csv_rows, count(*) AS external_rows
 FROM team15.team15_ext
 DISTRIBUTED RANDOMLY;
