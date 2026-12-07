@@ -1,4 +1,3 @@
--- Имена назначения фиксированы. Обычный запуск не заменяет существующие результаты.
 SET LOCAL search_path TO team15, public;
 \if :replace
     DROP TABLE IF EXISTS team15.team15_daily;

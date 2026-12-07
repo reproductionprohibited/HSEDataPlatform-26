@@ -26,7 +26,7 @@ trap 'rm -f -- "$csv"' EXIT
 cp -- "$source_csv" "$csv"
 chmod 644 "$csv"
 
-# Считаем CSV-записи, а не физические строки с заголовком.
+# Считаем CSV-записи
 rows=$(python3 - "$csv" <<'PY'
 import csv
 import sys

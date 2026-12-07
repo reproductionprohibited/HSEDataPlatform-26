@@ -1,4 +1,3 @@
--- Сверяем источник и обе таблицы до фиксации транзакции.
 SELECT c.csv_rows, c.external_rows,
        (SELECT count(*) FROM team15.team15_taxi) AS internal_rows,
        (SELECT sum(trips) FROM team15.team15_daily) AS daily_trips
