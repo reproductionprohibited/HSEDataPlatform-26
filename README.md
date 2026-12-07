@@ -24,3 +24,7 @@
 ## Домашнее задание №5
 
 [Prefect: поток обработки данных в Spark под управлением YARN](prefect-hw5/README.md)
+
+## Домашнее задание №6
+
+[Cloudberry: загрузка NYC Taxi через gpfdist и распределение по сегментам](cloudberry-hw6/README.md)
