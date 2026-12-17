@@ -41,6 +41,20 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(context['queries'][0]['extras']['where'], spec['where'])
         self.assertEqual(json.loads(payload['params'])['adhoc_filters'][0]['sqlExpression'], spec['where'])
 
+    def test_kpi_has_no_duplicate_subheader(self):
+        for spec in self.config['charts']:
+            if spec['viz'] == 'big_number_total':
+                payload, _ = chart_payload(spec, 19)
+                form = json.loads(payload['params'])
+                self.assertEqual(form['subheader'], '')
+                self.assertGreater(form['header_font_size'], 0)
+                self.assertGreater(form['subheader_font_size'], 0)
+
+    def test_hourly_labels_do_not_overlap(self):
+        spec = next(c for c in self.config['charts'] if c['key'] == 'hourly')
+        payload, _ = chart_payload(spec, 19)
+        self.assertFalse(json.loads(payload['params'])['show_value'])
+
     def test_connections_visible_via_datasets(self):
         client = Mock()
         client.listing.side_effect = [[], [{'database': {'id': 1, 'database_name': 'Cloudberry idp (team-05)'}}]]

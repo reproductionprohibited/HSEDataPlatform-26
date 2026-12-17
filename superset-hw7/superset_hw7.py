@@ -127,9 +127,10 @@ def chart_payload(spec, dataset_id):
             "groupby": spec.get("groupby", []), "row_limit": limit,
             "color_scheme": "supersetColors", "show_legend": True,
             "legendType": "scroll", "y_axis_format": spec.get("format", ",.0f"),
-            "show_value": True, "rich_tooltip": True, "tooltipTimeFormat": "%Y-%m-%d",
-            "truncateXAxis": False, "x_axis_label_rotation": 30,
-            "x_axis_title": "", "y_axis_title": metrics[0]["label"] if metrics else ""}
+            "show_value": spec.get("show_value", True), "rich_tooltip": True,
+            "tooltipTimeFormat": "%Y-%m-%d", "x_axis_time_format": "%d.%m.%Y",
+            "truncateXAxis": False, "x_axis_label_rotation": 0,
+            "x_axis_title": "", "y_axis_title": ""}
     query = {"columns": columns, "metrics": metrics, "filters": [],
              "time_range": "No filter", "row_limit": limit, "orderby": orderby,
              "extras": {"having": "", "where": spec.get("where", "")},
@@ -138,14 +139,16 @@ def chart_payload(spec, dataset_id):
         form["adhoc_filters"].append({"expressionType": "SQL", "clause": "WHERE",
                                       "sqlExpression": spec["where"]})
     if spec["viz"] == "big_number_total":
-        form.update(metric=metrics[0], subheader=spec["title"],
-                    y_axis_format=spec.get("format", ",.0f"), header_font_size=0.35)
+        # The tile header already contains the label. An unset subheader font
+        # ratio causes clipping in the teaching server's BigNumber plugin.
+        form.update(metric=metrics[0], subheader="", subheader_font_size=0.15,
+                    y_axis_format=spec.get("format", ",.0f"), header_font_size=0.5)
     elif spec["viz"].startswith("echarts_timeseries_"):
         form.update(x_axis=axis, x_axis_sort_asc=spec.get("sort_axis", False),
                     x_axis_sort=axis if spec.get("sort_axis") else metrics[0]["label"],
                     orientation=spec.get("orientation", "vertical"),
                     order_desc=not spec.get("sort_axis", False),
-                    zoomable=True, stack=False, show_legend=False)
+                    zoomable=False, stack=False, show_legend=False)
     elif spec["viz"] == "pie":
         form.update(metric=metrics[0], donut=True, labels_outside=True,
                     label_type="key_percent", show_labels=True, number_format=",.0f")
