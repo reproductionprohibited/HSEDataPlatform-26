@@ -1,0 +1,20 @@
+{
+  "title": "team15_user_taxi_dashboard",
+  "slug": "team15-user-taxi-dashboard",
+  "description": "NYC Taxi · team15 · 100 000 поездок из ДЗ 6. KPI учитывают все исходные строки и отрицательные начисления; график по дням ограничен январём 2024. В полной дневной таблице видны 13 поездок с ранними датами. USD — сумма начислений, мили — дистанция.",
+  "datasets": {
+    "taxi": {"name": "team15_hw7_taxi", "sql": "sql/taxi.sql"},
+    "daily": {"name": "team15_hw7_daily", "sql": "sql/daily.sql"},
+    "zones": {"name": "team15_hw7_taxi_zones", "sql": "sql/zones.sql"}
+  },
+  "charts": [
+    {"key": "trips", "title": "Поездки · все даты", "dataset": "taxi", "viz": "big_number_total", "metrics": [{"label": "Поездки", "sql": "COUNT(*)"}], "width": 4, "height": 20, "format": ",.0f"},
+    {"key": "revenue", "title": "Начисления · USD", "dataset": "taxi", "viz": "big_number_total", "metrics": [{"label": "USD", "sql": "SUM(revenue_usd)"}], "width": 4, "height": 20, "format": ",.2f"},
+    {"key": "distance", "title": "Средняя дистанция · мили", "dataset": "taxi", "viz": "big_number_total", "metrics": [{"label": "Мили", "sql": "AVG(trip_distance)"}], "width": 4, "height": 20, "format": ".3f"},
+    {"key": "daily", "title": "Поездки по дням · январь 2024", "dataset": "daily", "viz": "echarts_timeseries_bar", "axis": "pickup_day", "metrics": [{"label": "Поездки", "sql": "SUM(trips)"}], "where": "pickup_day >= DATE '2024-01-01' AND pickup_day < DATE '2024-02-01'", "sort_axis": true, "width": 6, "height": 48},
+    {"key": "hourly", "title": "Поездки по часу посадки · все даты", "dataset": "taxi", "viz": "echarts_timeseries_bar", "axis": "pickup_hour", "metrics": [{"label": "Поездки", "sql": "COUNT(*)"}], "sort_axis": true, "width": 6, "height": 48},
+    {"key": "zones", "title": "Топ-10 зон посадки · поездки", "dataset": "zones", "viz": "echarts_timeseries_bar", "axis": "zone", "metrics": [{"label": "Поездки", "sql": "COUNT(*)"}], "limit": 10, "orientation": "horizontal", "width": 8, "height": 60},
+    {"key": "borough", "title": "Районы посадки · доля поездок", "dataset": "zones", "viz": "pie", "groupby": ["borough"], "metrics": [{"label": "Поездки", "sql": "COUNT(*)"}], "width": 4, "height": 60},
+    {"key": "table", "title": "Дневная витрина · все даты и аномалии", "dataset": "daily", "viz": "table", "columns": ["pickup_day", "trips", "revenue_usd", "avg_distance_miles"], "width": 12, "height": 42}
+  ]
+}
