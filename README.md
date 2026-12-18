@@ -28,3 +28,7 @@
 ## Домашнее задание №6
 
 [Cloudberry: загрузка NYC Taxi через gpfdist и распределение по сегментам](cloudberry-hw6/README.md)
+
+## Домашнее задание №7
+
+[Superset: дашборд NYC Taxi команды team15](superset-hw7/README.md)

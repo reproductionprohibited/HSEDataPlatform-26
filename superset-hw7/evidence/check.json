@@ -1,0 +1,302 @@
+{
+  "timestamp_utc": "2026-12-17T21:00:52.896391+00:00",
+  "status": "checked",
+  "database_id": 1,
+  "datasets": {
+    "taxi": {
+      "id": 9,
+      "name": "team15_hw7_taxi"
+    },
+    "daily": {
+      "id": 10,
+      "name": "team15_hw7_daily"
+    },
+    "zones": {
+      "id": 11,
+      "name": "team15_hw7_taxi_zones"
+    }
+  },
+  "chart_results": {
+    "trips": [
+      {
+        "Поездки": 100000
+      }
+    ],
+    "revenue": [
+      {
+        "USD": 3004380.42
+      }
+    ],
+    "distance": [
+      {
+        "Мили": 4.2043178
+      }
+    ],
+    "daily": [
+      {
+        "pickup_day": 1704067200000.0,
+        "Поездки": 70495
+      },
+      {
+        "pickup_day": 1704153600000.0,
+        "Поездки": 29491
+      },
+      {
+        "pickup_day": 1704240000000.0,
+        "Поездки": 1
+      }
+    ],
+    "hourly": [
+      {
+        "pickup_hour": 0,
+        "Поездки": 6461
+      },
+      {
+        "pickup_hour": 1,
+        "Поездки": 6160
+      },
+      {
+        "pickup_hour": 2,
+        "Поездки": 5724
+      },
+      {
+        "pickup_hour": 3,
+        "Поездки": 4162
+      },
+      {
+        "pickup_hour": 4,
+        "Поездки": 2374
+      },
+      {
+        "pickup_hour": 5,
+        "Поездки": 1666
+      },
+      {
+        "pickup_hour": 6,
+        "Поездки": 2220
+      },
+      {
+        "pickup_hour": 7,
+        "Поездки": 3609
+      },
+      {
+        "pickup_hour": 8,
+        "Поездки": 4422
+      },
+      {
+        "pickup_hour": 9,
+        "Поездки": 5158
+      },
+      {
+        "pickup_hour": 10,
+        "Поездки": 6103
+      },
+      {
+        "pickup_hour": 11,
+        "Поездки": 7006
+      },
+      {
+        "pickup_hour": 12,
+        "Поездки": 7708
+      },
+      {
+        "pickup_hour": 13,
+        "Поездки": 6327
+      },
+      {
+        "pickup_hour": 14,
+        "Поездки": 3827
+      },
+      {
+        "pickup_hour": 15,
+        "Поездки": 3970
+      },
+      {
+        "pickup_hour": 16,
+        "Поездки": 4149
+      },
+      {
+        "pickup_hour": 17,
+        "Поездки": 3663
+      },
+      {
+        "pickup_hour": 18,
+        "Поездки": 3481
+      },
+      {
+        "pickup_hour": 19,
+        "Поездки": 3180
+      },
+      {
+        "pickup_hour": 20,
+        "Поездки": 2742
+      },
+      {
+        "pickup_hour": 21,
+        "Поездки": 2315
+      },
+      {
+        "pickup_hour": 22,
+        "Поездки": 2105
+      },
+      {
+        "pickup_hour": 23,
+        "Поездки": 1468
+      }
+    ],
+    "zones": [
+      {
+        "zone": "JFK Airport",
+        "Поездки": 8035
+      },
+      {
+        "zone": "Penn Station/Madison Sq West",
+        "Поездки": 4302
+      },
+      {
+        "zone": "Midtown Center",
+        "Поездки": 4073
+      },
+      {
+        "zone": "LaGuardia Airport",
+        "Поездки": 3879
+      },
+      {
+        "zone": "Upper East Side South",
+        "Поездки": 3360
+      },
+      {
+        "zone": "Midtown East",
+        "Поездки": 3345
+      },
+      {
+        "zone": "Clinton East",
+        "Поездки": 3104
+      },
+      {
+        "zone": "Upper East Side North",
+        "Поездки": 3093
+      },
+      {
+        "zone": "Times Sq/Theatre District",
+        "Поездки": 3057
+      },
+      {
+        "zone": "Murray Hill",
+        "Поездки": 2945
+      }
+    ],
+    "borough": [
+      {
+        "borough": "Manhattan",
+        "Поездки": 84717
+      },
+      {
+        "borough": "Queens",
+        "Поездки": 13464
+      },
+      {
+        "borough": "Brooklyn",
+        "Поездки": 1087
+      },
+      {
+        "borough": "Unknown",
+        "Поездки": 390
+      },
+      {
+        "borough": "Bronx",
+        "Поездки": 191
+      },
+      {
+        "borough": "Unknown borough",
+        "Поездки": 118
+      },
+      {
+        "borough": "EWR",
+        "Поездки": 29
+      },
+      {
+        "borough": "Staten Island",
+        "Поездки": 4
+      }
+    ],
+    "table": [
+      {
+        "pickup_day": 1041292800000.0,
+        "trips": 2,
+        "revenue_usd": 0.0,
+        "avg_distance_miles": 0.63
+      },
+      {
+        "pickup_day": 1230768000000.0,
+        "trips": 1,
+        "revenue_usd": 9.4,
+        "avg_distance_miles": 0.46
+      },
+      {
+        "pickup_day": 1703980800000.0,
+        "trips": 10,
+        "revenue_usd": 224.62,
+        "avg_distance_miles": 2.601
+      },
+      {
+        "pickup_day": 1704067200000.0,
+        "trips": 70495,
+        "revenue_usd": 2142721.65,
+        "avg_distance_miles": 4.227
+      },
+      {
+        "pickup_day": 1704153600000.0,
+        "trips": 29491,
+        "revenue_usd": 861406.75,
+        "avg_distance_miles": 4.152
+      },
+      {
+        "pickup_day": 1704240000000.0,
+        "trips": 1,
+        "revenue_usd": 18.0,
+        "avg_distance_miles": 1.41
+      }
+    ]
+  },
+  "source_trip_count": 100000,
+  "dashboard": {
+    "id": 25,
+    "title": "team15_user_taxi_dashboard",
+    "url": "http://127.0.0.1:18088/superset/dashboard/team15-user-taxi-dashboard/"
+  },
+  "charts": {
+    "trips": {
+      "id": 49,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=49"
+    },
+    "revenue": {
+      "id": 50,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=50"
+    },
+    "distance": {
+      "id": 51,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=51"
+    },
+    "daily": {
+      "id": 52,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=52"
+    },
+    "hourly": {
+      "id": 53,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=53"
+    },
+    "zones": {
+      "id": 54,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=54"
+    },
+    "borough": {
+      "id": 55,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=55"
+    },
+    "table": {
+      "id": 56,
+      "url": "http://127.0.0.1:18088/explore/?slice_id=56"
+    }
+  }
+}
